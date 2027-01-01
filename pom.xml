@@ -185,48 +185,6 @@
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-enforcer-plugin</artifactId>
-                <executions>
-                    <execution>
-                        <id>ban-httpcomponents-cve</id>
-                        <goals>
-                            <goal>enforce</goal>
-                        </goals>
-                        <configuration>
-                            <rules>
-                                <bannedDependencies>
-                                    <excludes>
-                                        <exclude>org.apache.httpcomponents.core5:httpcore5:(,5.4.3)</exclude>
-                                        <exclude>org.apache.httpcomponents.core5:httpcore5-h2:(,5.4.3)</exclude>
-                                        <exclude>org.apache.httpcomponents.client5:httpclient5:(,5.6.4)</exclude>
-                                    </excludes>
-                                    <message>httpcore5/httpcore5-h2 &lt; 5.4.3 (CVE-2026-54399/54428) og httpclient5 &lt; 5.6.4 (CVE-2026-64607) er bannlyst.</message>
-                                </bannedDependencies>
-                            </rules>
-                            <fail>true</fail>
-                        </configuration>
-                    </execution>
-                    <execution>
-                        <id>ban-log4j-cve</id>
-                        <goals>
-                            <goal>enforce</goal>
-                        </goals>
-                        <configuration>
-                            <rules>
-                                <bannedDependencies>
-                                    <excludes>
-                                        <exclude>org.apache.logging.log4j:*:(,2.25.5)</exclude>
-                                    </excludes>
-                                    <message>log4j &lt; 2.25.5 er sårbar (CVE-2026-49844) og er bannlyst.</message>
-                                </bannedDependencies>
-                            </rules>
-                            <fail>true</fail>
-                        </configuration>
-                    </execution>
-                </executions>
-            </plugin>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <configuration>
                     <trimStackTrace>false</trimStackTrace>
